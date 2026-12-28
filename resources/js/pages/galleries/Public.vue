@@ -132,7 +132,7 @@ const tileSizes = computed(() => {
                 <div v-if="section.title" class="mb-4 flex flex-wrap items-center justify-between gap-2 px-2">
                     <h2 class="text-2xl font-semibold mx-auto">{{ section.title }}</h2>
                     <a :href="downloadAllUrl(section)" class="flex items-center gap-2 text-sm underline-offset-4 hover:underline" @click="download">
-                        <Download class="size-4" /> Download chapter
+                        <Download class="size-4" /> <span class="hidden md:block">Download chapter</span>
                     </a>
                 </div>
                 <ul class="flex flex-wrap gap-2">
