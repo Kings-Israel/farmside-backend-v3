@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\OfferController;
 use App\Http\Controllers\WebContentController;
 use App\Http\Controllers\WebMediaController;
 use Illuminate\Http\Request;
@@ -12,6 +13,9 @@ Route::get('/user', function (Request $request) {
 
 Route::get('/web-content', [WebContentController::class, 'index'])->name('web-content.index');
 Route::get('/web-media', [WebMediaController::class, 'index'])->name('web-media.index');
+
+Route::get('/offers', [OfferController::class, 'live'])->name('offers.live');
+Route::get('/offers/{offer}/images/{file}', [OfferController::class, 'image'])->name('offers.image');
 
 Route::post('/bookings', [BookingController::class, 'store']);
 

@@ -5,7 +5,7 @@ import NavUser from '@/components/NavUser.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, CalendarDays, Folder, Images, LayoutGrid } from 'lucide-vue-next';
+import { BookOpen, CalendarDays, Folder, Images, LayoutGrid, Tag } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
 const mainNavItems: NavItem[] = [
@@ -33,6 +33,11 @@ const mainNavItems: NavItem[] = [
         title: 'Galleries',
         href: '/galleries',
         icon: Images,
+    },
+    {
+        title: 'Offers',
+        href: '/offers',
+        icon: Tag,
     },
 ];
 </script>

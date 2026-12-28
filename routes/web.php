@@ -5,6 +5,7 @@ use App\Http\Controllers\GalleryChapterController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GalleryItemController;
 use App\Http\Controllers\GalleryVisitorController;
+use App\Http\Controllers\OfferController;
 use App\Http\Controllers\PublicGalleryController;
 use App\Http\Controllers\WebContentController;
 use App\Http\Controllers\WebMediaController;
@@ -37,6 +38,15 @@ Route::post('/bookings', [BookingController::class, 'adminStore'])->middleware([
 Route::patch('/bookings/{booking}/confirm', [BookingController::class, 'confirm'])->middleware(['auth'])->name('bookings.confirm');
 Route::patch('/bookings/{booking}/complete', [BookingController::class, 'complete'])->middleware(['auth'])->name('bookings.complete');
 Route::patch('/bookings/{booking}/forfeit', [BookingController::class, 'forfeit'])->middleware(['auth'])->name('bookings.forfeit');
+
+// Managing the offers shown on the website
+Route::middleware(['auth'])->prefix('offers')->name('offers.')->group(function () {
+    Route::get('/', [OfferController::class, 'index'])->name('index');
+    Route::post('/', [OfferController::class, 'store'])->name('store');
+    // POST rather than PATCH, because PHP only reads uploaded files from POST requests.
+    Route::post('/{offer}', [OfferController::class, 'update'])->name('update');
+    Route::delete('/{offer}', [OfferController::class, 'destroy'])->name('destroy');
+});
 
 // Managing galleries
 Route::middleware(['auth'])->prefix('galleries')->name('galleries.')->scopeBindings()->group(function () {
