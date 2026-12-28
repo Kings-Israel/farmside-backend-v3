@@ -10269,11 +10269,6 @@
     "platform": {
         "php": "^8.2"
     },
-<<<<<<< HEAD
     "platform-dev": [],
     "plugin-api-version": "2.6.0"
-=======
-    "platform-dev": {},
-    "plugin-api-version": "2.9.0"
->>>>>>> 0662165886d08b33b3b1941ba3fc4eac37dc32bf
 }
