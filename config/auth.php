@@ -40,6 +40,12 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // People downloading from a gallery, signed in through an emailed link.
+        'visitor' => [
+            'driver' => 'session',
+            'provider' => 'gallery_visitors',
+        ],
     ],
 
     /*
@@ -63,6 +69,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\User::class),
+        ],
+
+        'gallery_visitors' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\GalleryVisitor::class,
         ],
 
         // 'users' => [
